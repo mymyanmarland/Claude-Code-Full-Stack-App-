@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code ဖြင့် Full Stack App တည်ဆောက်ခြင်း</title>
+    
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/black.css" id="theme">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Padauk for Myanmar Text) -->
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Highlight.js for Code Syntax -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/monokai.css">
+
+    <style>
+        :root {
+            --primary-color: #d19a66; /* Claude-like accent color */
+            --secondary-color: #61afef;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1e3f 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Padauk', 'Poppins', Tahoma, Arial, sans-serif !important;
+            background: var(--bg-gradient);
+            color: #e2e8f0;
+        }
+
+        .reveal {
+            font-family: 'Padauk', 'Poppins', Tahoma, Arial, sans-serif !important;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+            font-family: 'Padauk', 'Poppins', Tahoma, Arial, sans-serif !important;
+            text-transform: none;
+            letter-spacing: normal;
+            font-weight: 700;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, #d4a373, #e9c46a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .text-gradient-blue {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Customizing lists */
+        .reveal ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .reveal ul li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 40px;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .reveal ul li::before {
+            content: '\f054'; /* FontAwesome chevron-right */
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-size: 0.8em;
+            top: 5px;
+        }
+
+        .reveal pre {
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 100%;
+        }
+
+        .reveal code {
+            font-family: monospace;
+            font-size: 0.9em;
+            border-radius: 10px;
+        }
+
+        .icon-large {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .highlight-box {
+            border-left: 5px solid var(--secondary-color);
+            background: rgba(97, 175, 239, 0.1);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        /* Numbered Steps */
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- Slide 1: Cover -->
+            <section data-transition="zoom" data-background-gradient="linear-gradient(to bottom right, #1e130c, #9a8478)">
+                <div class="glass-card">
+                    <i class="fa-solid fa-code icon-large" style="font-size: 5rem;"></i>
+                    <h1 class="text-gradient" style="font-size: 3.5rem;">Claude Code ဖြင့်</h1>
+                    <h2>Full Stack App တည်ဆောက်ခြင်း</h2>
+                    <p style="font-size: 1.2rem; margin-top: 30px; color: #cbd5e1;">Professional ကျကျ အသုံးချနည်း၊ File/Folder စီမံခန့်ခွဲနည်း နှင့် Project အစအဆုံး တည်ဆောက်နည်း</p>
+                    <p style="font-size: 0.9rem; margin-top: 40px; opacity: 0.7;">အလိုအလျောက် Code ရေးသားခြင်း ခေတ်သစ်သို့ ကြိုဆိုပါသည်</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Introduction -->
+            <section data-transition="slide">
+                <i class="fa-solid fa-hand-sparkles icon-large text-gradient-blue"></i>
+                <h2 class="text-gradient-blue">မိတ်ဆက် (Introduction)</h2>
+                <div class="highlight-box fragment fade-up">
+                    <p>Software Development သည် AI ကြောင့် အရှိန်အဟုန်ဖြင့် ပြောင်းလဲနေပါသည်။ ယခင်က Manual ရေးရသော Code များကို ယခုအခါ AI Agent များဖြင့် အစားထိုးလာနိုင်ပြီ ဖြစ်ပါသည်။</p>
+                </div>
+                <ul class="fragment fade-up" style="margin-top: 20px;">
+                    <li>ဒီ Presentation မှာ <b>Claude Code</b> ဆိုတဲ့ Anthropic ရဲ့ AI Tool ကို သုံးပြီး Full Stack Project တစ်ခုဘယ်လိုတည်ဆောက်မလဲဆိုတာ လေ့လာသွားပါမယ်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 3: What is Claude Code? -->
+            <section data-transition="slide">
+                <h2 class="text-gradient">Claude Code ဆိုတာ ဘာလဲ?</h2>
+                <div class="two-col">
+                    <div>
+                        <ul>
+                            <li class="fragment fade-right">Anthropic မှ ထုတ်လုပ်ထားသော <b>CLI (Command Line Interface)</b> Tool တစ်ခုဖြစ်ပါသည်။</li>
+                            <li class="fragment fade-right">Terminal ထဲမှာတင် Claude 3.7 Sonnet ကဲ့သို့ AI Model များနှင့် တိုက်ရိုက် စကားပြောပြီး Code ရေးခိုင်းနိုင်ပါသည်။</li>
+                            <li class="fragment fade-right">သင့်ကွန်ပျူတာရှိ File များကို တိုက်ရိုက် ဖတ်နိုင်၊ ပြင်ဆင်နိုင်စွမ်း ရှိပါသည်။</li>
+                        </ul>
+                    </div>
+                    <div class="fragment fade-left glass-card">
+                        <i class="fa-solid fa-terminal" style="font-size: 4rem; color: #4facfe;"></i>
+                        <h4 style="margin-top: 20px;">Terminal-Native AI</h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Why Claude Code? -->
+            <section data-transition="fade">
+                <h2 class="text-gradient-blue">ဘာကြောင့် Claude Code ကို သုံးသင့်တာလဲ?</h2>
+                <ul>
+                    <li class="fragment fade-up"><span class="step-number">1</span> <b>Context Awareness:</b> Project တစ်ခုလုံးရဲ့ ဖွဲ့စည်းပုံကို သူက အလိုအလျောက် နားလည်ပါတယ်။</li>
+                    <li class="fragment fade-up"><span class="step-number">2</span> <b>Autonomy:</b> File အသစ်ဆောက်တာ၊ Folder လုပ်တာတွေကို လူကလုပ်ပေးစရာမလိုဘဲ သူကိုယ်တိုင် လုပ်ပေးနိုင်ပါတယ်။</li>
+                    <li class="fragment fade-up"><span class="step-number">3</span> <b>Speed:</b> Copy/Paste လုပ်နေရတဲ့ အချိန်တွေကို သက်သာစေပြီး Development Speed ကို သိသိသာသာ မြန်ဆန်စေပါတယ်။</li>
+                    <li class="fragment fade-up"><span class="step-number">4</span> <b>Terminal Commands:</b> <code>npm install</code> ကဲ့သို့သော Command များကိုပါ သူကိုယ်တိုင် Run နိုင်ပါသည်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 5: Agenda -->
+            <section data-transition="convex">
+                <h2>ယနေ့ ဆွေးနွေးမည့် အကြောင်းအရာများ</h2>
+                <div class="glass-card fragment zoom-in">
+                    <ol style="color: #e2e8f0; font-size: 1.1rem; line-height: 1.8;">
+                        <li>Environment Setup ပြုလုပ်ခြင်း</li>
+                        <li>Claude Code ၏ အခြေခံ လုပ်ဆောင်ချက်များ</li>
+                        <li>Project Architecture Plan ချခြင်း</li>
+                        <li>Backend (Server & DB) တည်ဆောက်ခြင်း</li>
+                        <li>Frontend (UI & State) တည်ဆောက်ခြင်း</li>
+                        <li>Advanced File/Folder စီမံခန့်ခွဲခြင်း</li>
+                        <li>Debugging နှင့် Deployment</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Slide 6: Prerequisites -->
+            <section data-background-gradient="linear-gradient(to right, #0f2027, #203a43, #2c5364)">
+                <i class="fa-brands fa-node-js icon-large" style="color: #68a063;"></i>
+                <h2>လိုအပ်ချက်များ (Prerequisites)</h2>
+                <ul>
+                    <li class="fragment fade-right"><b>Node.js:</b> (Version 18 သို့မဟုတ် အထက်) သင့်စက်တွင် Install လုပ်ထားရန် လိုအပ်ပါသည်။</li>
+                    <li class="fragment fade-right"><b>Anthropic API Key:</b> Claude API ကို အသုံးပြုရန်အတွက် Console မှ API Key ရယူထားရပါမည်။</li>
+                    <li class="fragment fade-right"><b>Terminal/Command Prompt:</b> အခြေခံ Terminal အသုံးပြုတတ်ရန် လိုအပ်ပါသည်။</li>
+                    <li class="fragment fade-right"><b>Credit/Balance:</b> API ကို အသုံးပြုရမည်ဖြစ်သဖြင့် Billing Setup ပြုလုပ်ထားရန် လိုအပ်ပါသည်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 7: Node.js and NPM -->
+            <section data-transition="slide">
+                <h2 class="text-gradient">Node.js နှင့် npm စစ်ဆေးခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Claude Code သည် npm (Node Package Manager) မှတဆင့် Install လုပ်ရမည်ဖြစ်ပါသည်။ ထို့ကြောင့် အောက်ပါ Command ဖြင့် အရင်စစ်ဆေးပါ။</p>
+                </div>
+                <pre class="fragment fade-up"><code class="language-bash" data-trim data-noescape>
+                # Node.js version ကို စစ်ဆေးရန်
+                node -v
+
+                # NPM version ကို စစ်ဆေးရန်
+                npm -v
+                </code></pre>
+                <p class="fragment fade-up" style="font-size: 0.9em; margin-top: 20px;">* အကယ်၍ မရှိသေးပါက <a href="https://nodejs.org" target="_blank" style="color: #61afef;">nodejs.org</a> မှ ဒေါင်းလုဒ်ဆွဲပြီး Install လုပ်ပါ။</p>
+            </section>
+
+            <!-- Slide 8: Anthropic API Key -->
+            <section data-transition="slide">
+                <i class="fa-solid fa-key icon-large text-gradient-blue"></i>
+                <h2 class="text-gradient-blue">Anthropic API Key ရယူခြင်း</h2>
+                <ul>
+                    <li class="fragment fade-in">1. <a href="https://console.anthropic.com/" target="_blank" style="color: #d19a66;">console.anthropic.com</a> သို့ ဝင်ရောက်ပါ။</li>
+                    <li class="fragment fade-in">2. အကောင့်ဖွင့်ပြီး (သို့) Login ဝင်ပါ။</li>
+                    <li class="fragment fade-in">3. Dashboard မှ <b>"API Keys"</b> menu သို့သွားပါ။</li>
+                    <li class="fragment fade-in">4. <b>"Create Key"</b> ကိုနှိပ်ပြီး ထွက်လာသော Key ကို Copy ကူးသိမ်းထားပါ။ (ဘယ်သူ့ကိုမှ မပေးပါနှင့်)</li>
+                </ul>
+            </section>
+
+            <!-- Slide 9: Installing Claude Code -->
+            <section data-transition="convex">
+                <h2>Claude Code ကို Install လုပ်ခြင်း</h2>
+                <p>Terminal ကိုဖွင့်ပြီး အောက်ပါ command ကို ရိုက်ထည့်ပါ။ Global အနေဖြင့် Install လုပ်မည်ဖြစ်ပါသည်။</p>
+                <pre class="fragment fade-up"><code class="language-bash" data-trim data-noescape>
+                # npm ကို အသုံးပြု၍ Claude Code ကို install လုပ်ခြင်း
+                npm install -g @anthropic-ai/claude-code
+                </code></pre>
+                <div class="fragment fade-up highlight-box">
+                    <i class="fa-solid fa-circle-check" style="color: #98c379;"></i> Install ပြီးသွားပါက <code>claude</code> ဟု ရိုက်ကြည့်ခြင်းဖြင့် အလုပ်လုပ်၊ မလုပ် စစ်ဆေးနိုင်ပါသည်။
+                </div>
+            </section>
+
+            <!-- Slide 10: Authentication -->
+            <section data-transition="slide">
+                <h2 class="text-gradient">API Key ချိတ်ဆက်ခြင်း (Auth)</h2>
+                <p>ပထမဆုံးအကြိမ် စတင်အသုံးပြုရန် သင်၏ API Key ဖြင့် Authenticate လုပ်ရပါမည်။</p>
+                <pre class="fragment fade-up"><code class="language-bash" data-trim data-noescape>
+                # Authenticate လုပ်ရန် command
+                claude auth
+                </code></pre>
+                <ul class="fragment fade-up">
+                    <li>Command Run လိုက်ပါက Browser ပွင့်လာပြီး OAuth ဖြင့် ချိတ်ဆက်ခိုင်းပါမည်။</li>
+                    <li>Success ဖြစ်သွားပါက Terminal တွင် ဆက်လက်အသုံးပြုနိုင်ပြီ ဖြစ်သည်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 11: Core Capabilities -->
+            <section data-background-gradient="linear-gradient(135deg, #2b1055 0%, #7597de 100%)">
+                <h2>Claude Code ၏ အဓိက စွမ်းရည်များ</h2>
+                <div class="two-col">
+                    <div class="glass-card fragment zoom-in">
+                        <i class="fa-solid fa-folder-tree" style="font-size: 2rem; color: #fff;"></i>
+                        <h4>File System Access</h4>
+                        <p style="font-size: 0.8em;">သင့်စက်ရှိ Code များကို ကိုယ်တိုင်ဖတ်ရှုနိုင်၊ File သစ်များ တည်ဆောက်နိုင်ပါသည်။</p>
+                    </div>
+                    <div class="glass-card fragment zoom-in">
+                        <i class="fa-solid fa-laptop-code" style="font-size: 2rem; color: #fff;"></i>
+                        <h4>Command Execution</h4>
+                        <p style="font-size: 0.8em;">Linting, Testing, Package Installation များကို Terminal တွင် တိုက်ရိုက် Run နိုင်ပါသည်။</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 12: Understanding the File System -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">File System ကို နားလည်ခြင်း</h2>
+                <p>Claude Code သည် သင်ဖွင့်ထားသော Directory (Folder) တစ်ခုလုံးကို Context အနေဖြင့် သိမြင်နိုင်စွမ်းရှိသည်။</p>
+                <ul>
+                    <li class="fragment fade-left"><b>Project အသစ်စမည်ဆိုလျှင်:</b> Folder အလွတ်တစ်ခုဆောက်ပြီး ထိုထဲသို့ ဝင်ကာ <code>claude</code> ကို ခေါ်ရပါမည်။</li>
+                    <li class="fragment fade-left"><b>ရှိပြီးသား Project ဆိုလျှင်:</b> Project Folder ထဲသို့ဝင်ပြီး <code>claude</code> ခေါ်လိုက်ပါက တည်ဆောက်ပုံများကို သူကိုယ်တိုင် လေ့လာသွားပါမည်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 13: Executing Commands -->
+            <section data-transition="slide">
+                <h2>Command များ Run နိုင်ခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Claude Code ၏ ထူးခြားချက်မှာ Code ရေးပေးရုံသာမက လိုအပ်သော Packages များကိုပါ Install လုပ်ပေးနိုင်ခြင်းဖြစ်သည်။</p>
+                </div>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                You: "React project အသစ်တစ်ခု create လုပ်ပေးပါ။"
+                
+                Claude Code: (Terminal တွင် အောက်ပါတို့ကို အလိုအလျောက်လုပ်မည်)
+                > npx create-react-app my-app
+                > cd my-app
+                > npm start
+                </code></pre>
+            </section>
+
+            <!-- Slide 14: Context & Memory -->
+            <section data-transition="fade">
+                <i class="fa-solid fa-brain icon-large text-gradient"></i>
+                <h2 class="text-gradient">Context ကို မှတ်မိခြင်း</h2>
+                <ul>
+                    <li class="fragment fade-up">သင် Chat ထားသမျှ History များကို မှတ်သားထားပြီး ဆက်စပ်မှုရှိရှိဖြင့် Code များကို ပြင်ဆင်ပေးနိုင်ပါသည်။</li>
+                    <li class="fragment fade-up"><code>/clear</code> ဟု ရိုက်ထည့်ပါက Context ကို ရှင်းလင်းပစ်ပြီး အသစ်ပြန်စနိုင်ပါသည်။ (Token ကုန်ကျစရိတ် သက်သာစေရန် လိုအပ်သည့်အခါတိုင်း အသုံးပြုသင့်သည်)</li>
+                    <li class="fragment fade-up"><code>/compact</code> command သည် အရေးမကြီးသော သမိုင်းကြောင်းများကို ချုံ့ပစ်ပြီး Context Window ကို ရှင်းလင်းပေးသည်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 15: Security Risks -->
+            <section data-background-gradient="linear-gradient(to right, #cb2d3e, #ef473a)">
+                <h2><i class="fa-solid fa-shield-halved"></i> လုံခြုံရေး သတိပြုရန်များ</h2>
+                <div class="glass-card">
+                    <ul style="color: #fff;">
+                        <li class="fragment fade-in">Claude Code သည် သင့် Terminal တွင် Command များကို Run နိုင်သဖြင့် အလွန်သတိထားရန် လိုအပ်ပါသည်။</li>
+                        <li class="fragment fade-in"><b>အလိုအလျောက် ခွင့်ပြုခြင်း မလုပ်ပါနှင့်။</b> Command များ Run တိုင်း သင့်အား (Y/n) မေးပါလိမ့်မည်။ Command ကို ဖတ်ပြီးမှ Y (Yes) နှိပ်ပါ။</li>
+                        <li class="fragment fade-in">Production Database သို့မဟုတ် အရေးကြီးသော File များရှိရာ နေရာတွင် တိုက်ရိုက် မစမ်းသပ်သင့်ပါ။</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 16: Planning the Project -->
+            <section data-transition="zoom">
+                <h2 class="text-gradient-blue">Project Planning: Full Stack ဖွဲ့စည်းပုံ</h2>
+                <p>ယခုအခါ "Task Management System" (Trello ကဲ့သို့) Full Stack App တစ်ခုကို Claude Code ဖြင့် တည်ဆောက်ပါမည်။</p>
+                <div class="fragment fade-up glass-card" style="margin-top: 20px;">
+                    <h4>Architecture Plan</h4>
+                    <p><b>Frontend:</b> Next.js (React), TailwindCSS<br>
+                    <b>Backend:</b> Node.js, Express.js<br>
+                    <b>Database:</b> MongoDB (Mongoose)<br>
+                    <b>Authentication:</b> JWT (JSON Web Tokens)</p>
+                </div>
+            </section>
+
+            <!-- Slide 17: Tech Stack Choices -->
+            <section data-transition="slide">
+                <h2>Tech Stack များကို သေချာစွာ ညွှန်ကြားခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Claude Code အား ခိုင်းစေရာတွင် တိကျသော Technology များကို သတ်မှတ်ပေးရန် အလွန်အရေးကြီးပါသည်။</p>
+                </div>
+                <ul class="fragment fade-up">
+                    <li><i>မကောင်းသော Prompt:</i> "Web app တစ်ခု ရေးပေးပါ။"</li>
+                    <li><i>ကောင်းသော Prompt:</i> "Next.js 14 App Router ကိုသုံးပြီး Frontend ရေးပါ။ Backend ကို Express.js သုံးပြီး MongoDB နဲ့ ချိတ်ပေးပါ။ Styling အတွက် Tailwind ကို သုံးပါ။"</li>
+                </ul>
+            </section>
+
+            <!-- Slide 18: Structuring the Initial Prompt -->
+            <section data-transition="slide">
+                <i class="fa-solid fa-pen-nib icon-large text-gradient"></i>
+                <h2 class="text-gradient">Prompt အသေအချာ တည်ဆောက်ခြင်း</h2>
+                <p>Project အသစ်စတင်ရန် ပထမဆုံးပေးရမည့် Prompt မှာ အောက်ပါအတိုင်း ပြည့်စုံရပါမည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Task Management App တစ်ခုအတွက် Full Stack Project တည်ဆောက်ချင်ပါတယ်။
+                1. Root folder မှာ 'frontend' နဲ့ 'backend' ဆိုပြီး Folder ၂ ခု ခွဲပေးပါ။
+                2. Frontend အတွက် Next.js + Tailwind ကို Setup လုပ်ပေးပါ။
+                3. Backend အတွက် Node.js + Express.js + Mongoose ကို Setup လုပ်ပေးပါ။
+                4. နှစ်ခုလုံးအတွက် package.json တွေ ဖန်တီးပြီး လိုအပ်တဲ့ libraries တွေ install လုပ်ပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 19: Creating Folders & Launching -->
+            <section data-transition="convex">
+                <h2>Project Folder အလွတ် ဖန်တီးခြင်း</h2>
+                <p>အလုပ်စတင်ရန် သင့်စက်ထဲတွင် နေရာအသစ်တစ်ခု ဖန်တီးပါ။</p>
+                <pre class="fragment fade-up"><code class="language-bash" data-trim data-noescape>
+                # Folder အသစ်ဆောက်ရန်
+                mkdir task-manager-app
+                
+                # Folder ထဲသို့ ဝင်ရန်
+                cd task-manager-app
+                
+                # Claude Code ကို စတင်ရန်
+                claude
+                </code></pre>
+                <p class="fragment fade-up">Claude prompt ပေါ်လာလျှင် ယခင် Slide က စာသားကို Paste ချပြီး Enter ခေါက်လိုက်ပါ။</p>
+            </section>
+
+            <!-- Slide 20: How Claude Handles the Prompt -->
+            <section data-background-gradient="linear-gradient(to right, #141e30, #243b55)">
+                <h2>Claude ၏ အလိုအလျောက် လုပ်ဆောင်မှုများ</h2>
+                <div class="glass-card">
+                    <ol>
+                        <li class="fragment fade-left">Claude သည် သင်၏ Prompt ကို ခွဲခြမ်းစိတ်ဖြာပါမည်။</li>
+                        <li class="fragment fade-left">Terminal တွင် <code>mkdir frontend backend</code> ဟု Run ပါမည်။</li>
+                        <li class="fragment fade-left">Frontend အတွက် <code>npx create-next-app</code> ကို Run မည်လားဟု ခွင့်တောင်းပါမည်။ <b>(Y နှိပ်ပါ)</b></li>
+                        <li class="fragment fade-left">Backend အတွက် <code>npm init -y</code> နှင့် အခြား Packages များ Install လုပ်ပါမည်။</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Slide 21: Generating the Backend -->
+            <section data-transition="slide">
+                <i class="fa-solid fa-server icon-large text-gradient-blue"></i>
+                <h2 class="text-gradient-blue">Backend အပိုင်း တည်ဆောက်ခြင်း</h2>
+                <p>Setup ပြီးသွားပါက Backend Folder ထဲတွင် လိုအပ်သော File/Folder Structure များကို ခိုင်းစေရပါမည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Backend folder ထဲမှာ အောက်ပါ Folder Structure အတိုင်း တည်ဆောက်ပေးပါ။
+                - /controllers
+                - /models
+                - /routes
+                - /middleware
+                - /config
+                ပြီးရင် Server Run ဖို့ index.js (သို့) server.js ဖန်တီးပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 22: Express Server Setup -->
+            <section data-transition="slide">
+                <h2>Express Server အခြေခံ ရေးသားခိုင်းခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Claude သည် သင်၏ ညွှန်ကြားချက်ကို ရရှိသည်နှင့် <code>server.js</code> file ကို ဖန်တီးပြီး Express.js code များကို အလိုအလျောက် ရေးသားပေးပါမည်။</p>
+                </div>
+                <ul class="fragment fade-up" style="margin-top: 20px;">
+                    <li>CORS (Cross-Origin Resource Sharing) ကို ဖွင့်ခိုင်းပါ။</li>
+                    <li>Express JSON Body Parser ကို ထည့်ခိုင်းပါ။</li>
+                    <li>PORT ကို <code>.env</code> file မှ ယူရန် ညွှန်ကြားပါ။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 23: Database Connection -->
+            <section data-transition="zoom">
+                <h2 class="text-gradient">Database ချိတ်ဆက်ခြင်း (MongoDB)</h2>
+                <p>Database ချိတ်ဆက်ရန်အတွက် Code များကို <code>/config/db.js</code> တွင် သီးသန့်ထားရန် ခိုင်းစေပါ။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Mongoose သုံးပြီး MongoDB နဲ့ ချိတ်ဆက်မယ့် code ကို config/db.js 
+                မှာ ရေးပေးပါ။ Connection String ကို .env ဖိုင်ထဲကနေ ခေါ်သုံးပါ။ 
+                ပြီးရင် အဲ့ဒီ connection function ကို server.js မှာ လာချိတ်ပေးပါ။"
+                </code></pre>
+                <div class="fragment fade-up glass-card" style="margin-top:15px; padding: 15px;">
+                    <i class="fa-solid fa-lightbulb" style="color:#e9c46a;"></i> Pro Tip: <code>.env</code> file ထဲတွင် <code>MONGO_URI</code> ကို ကိုယ်တိုင် သွားရောက်ပြင်ဆင်ပေးရန် လိုအပ်ပါသည်။
+                </div>
+            </section>
+
+            <!-- Slide 24: Defining the Schema -->
+            <section data-transition="slide">
+                <h2>Schema (Data Model) များ ဖန်တီးခိုင်းခြင်း</h2>
+                <p>Task Management အတွက် User နှင့် Task Model များ လိုအပ်ပါသည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "models folder အောက်မှာ User.js နဲ့ Task.js ဖန်တီးပေးပါ။
+                Task Model မှာ - title (string, required), description (string), 
+                status (enum: 'pending', 'in-progress', 'completed'), 
+                user_id (User model ကို ref လုပ်ရန်) တို့ ပါဝင်ရပါမယ်။"
+                </code></pre>
+                <p class="fragment fade-up">Claude သည် File များကို သွားဖန်တီးပြီး Mongoose Schema များကို တိကျစွာ ရေးသားပေးပါမည်။</p>
+            </section>
+
+            <!-- Slide 25: API Endpoints (CRUD) -->
+            <section data-background-gradient="linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)">
+                <i class="fa-solid fa-network-wired icon-large" style="color: #4facfe;"></i>
+                <h2>API Route များ ရေးသားခိုင်းခြင်း (CRUD)</h2>
+                <div class="glass-card fragment fade-up">
+                    <p>Task များနှင့် ပတ်သက်သော API များ ဖန်တီးရန်:</p>
+                    <pre><code class="language-markdown" data-trim data-noescape>
+                    "Task တွေအတွက် CRUD API တွေ ရေးချင်ပါတယ်။
+                    controllers/taskController.js မှာ Create, Read, Update, Delete
+                    logic တွေရေးပေးပါ။ ပြီးရင် routes/taskRoutes.js ဖန်တီးပြီး
+                    Controller တွေနဲ့ လာချိတ်ပေးပါ။
+                    server.js မှာ အဲ့ဒီ routes ကို /api/tasks အနေနဲ့ register လုပ်ပေးပါ။"
+                    </code></pre>
+                </div>
+            </section>
+
+            <!-- Slide 26: Authentication (JWT) -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">Authentication ထည့်သွင်းခြင်း</h2>
+                <p>User Login/Register အတွက် လုံခြုံရေး အပိုင်းကို Claude အား အဆင့်မြင့်စွာ ရေးသားခိုင်းနိုင်ပါသည်။</p>
+                <ul>
+                    <li class="fragment fade-right">Bcrypt ဖြင့် Password ကို Hashing လုပ်ခိုင်းပါ။</li>
+                    <li class="fragment fade-right">Login အောင်မြင်ပါက JSON Web Token (JWT) ထုတ်ပေးရန် ခိုင်းပါ။</li>
+                    <li class="fragment fade-right"><code>middleware/authMiddleware.js</code> ကို ဖန်တီးခိုင်းပြီး Private Route များအတွက် Token စစ်ဆေးသော Logic ရေးခိုင်းပါ။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 27: Testing the Backend -->
+            <section data-transition="convex">
+                <h2>Backend ကို Test လုပ်ခိုင်းခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Claude Code သည် Postman ကဲ့သို့ Tool မလိုဘဲ သူကိုယ်တိုင် `curl` command များသုံး၍ API များကို Test လုပ်ပေးနိုင်ပါသည်။</p>
+                </div>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Backend server ကို run ပါ။ ပြီးရင် curl command သုံးပြီး 
+                /api/tasks (POST) ကို Data အသစ်တစ်ခုလှမ်းပို့ပြီး စမ်းသပ်ပေးပါ။ 
+                Error ရှိရင် error log ဖတ်ပြီး ပြန်ပြင်ပေးပါ။"
+                </code></pre>
+                <p class="fragment fade-up" style="color:#d19a66;">* ဤစွမ်းရည်သည် Claude Code ၏ အားအကောင်းဆုံး အချက်တစ်ခု ဖြစ်ပါသည်။</p>
+            </section>
+
+            <!-- Slide 28: Error Handling -->
+            <section data-transition="slide">
+                <i class="fa-solid fa-bug-slash icon-large text-gradient"></i>
+                <h2 class="text-gradient">Error Handling ပြုလုပ်ခိုင်းခြင်း</h2>
+                <p>Professional ကျသော Backend တစ်ခုဖြစ်ရန် Global Error Handler လိုအပ်ပါသည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "middleware folder အောက်မှာ errorHandler.js ဖန်တီးပြီး 
+                Express ရဲ့ Global Error Handling Middleware ကို ရေးပေးပါ။
+                Try-Catch block တွေထဲက error တွေကို အဲ့ဒီ middleware ဆီ
+                ပို့အောင် controller တွေမှာ ပြင်ရေးပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 29: Moving to Frontend -->
+            <section data-background-gradient="linear-gradient(to right, #000428, #004e92)">
+                <i class="fa-brands fa-react icon-large" style="color: #61dafb; font-size: 5rem;"></i>
+                <h2 style="color: #fff;">Frontend အပိုင်း စတင်ခြင်း</h2>
+                <div class="glass-card fragment zoom-in">
+                    <p style="color: #e2e8f0;">Backend ပြီးစီးပါက Frontend Folder အတွင်းသို့ ပြောင်းလဲ အာရုံစိုက်ပါမည်။ Next.js သို့မဟုတ် React ဖြင့် User Interface (UI) ကို တည်ဆောက်ကြပါစို့။</p>
+                </div>
+            </section>
+
+            <!-- Slide 30: Frontend Architecture -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">Frontend Structure ချမှတ်ခြင်း</h2>
+                <p>Claude အား Frontend Folder အတွင်း သပ်ရပ်သော ဖွဲ့စည်းပုံ ဖန်တီးခိုင်းပါ။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Frontend Folder ထဲမှာ အောက်ပါအတိုင်း ခွဲပေးပါ။
+                - /components (Re-usable UI များအတွက်)
+                - /services (Backend API ခေါ်မည့် function များအတွက်)
+                - /hooks (Custom React hooks များအတွက်)
+                - /context (သို့) store (Global State အတွက်)"
+                </code></pre>
+            </section>
+
+            <!-- Slide 31: UI Framework (TailwindCSS) -->
+            <section data-transition="slide">
+                <h2>TailwindCSS ဖြင့် Design ရေးဆွဲခြင်း</h2>
+                <div class="two-col">
+                    <div class="highlight-box">
+                        <p>Claude သည် Tailwind Classes များကို အလွန်ကျွမ်းကျင်စွာ ရေးသားနိုင်ပါသည်။</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Modern, Clean, Responsive ဖြစ်သော UI ကို တောင်းဆိုပါ။</p>
+                    </div>
+                    <pre class="fragment fade-left"><code class="language-markdown" data-trim data-noescape>
+                    "Task တွေကို ပြမယ့် Card component တစ်ခု 
+                    components/TaskCard.jsx မှာ ရေးပေးပါ။
+                    Tailwind သုံးပြီး Modern Design ဖြစ်ပါစေ။
+                    Hover effect တွေ၊ Shadow တွေ ထည့်ပေးပါ။"
+                    </code></pre>
+                </div>
+            </section>
+
+            <!-- Slide 32: Building UI Components -->
+            <section data-transition="zoom">
+                <i class="fa-solid fa-layer-group icon-large text-gradient"></i>
+                <h2 class="text-gradient">Component များ ခွဲခြားတည်ဆောက်ခြင်း</h2>
+                <ul>
+                    <li class="fragment fade-up"><b>Navbar:</b> Login status ပေါ်မူတည်ပြီး User profile သို့မဟုတ် Login button ပြရန်။</li>
+                    <li class="fragment fade-up"><b>Task Board:</b> Pending, In-progress, Completed column များဖြင့် Kanban board ပုံစံ ရေးခိုင်းပါ။</li>
+                    <li class="fragment fade-up"><b>Modal/Dialog:</b> Task အသစ်ထည့်ရန် Form ကို Modal Box ဖြင့် ပေါ်လာအောင် ခိုင်းပါ။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 33: API Integration (Frontend to Backend) -->
+            <section data-transition="slide">
+                <h2>Frontend မှ Backend သို့ API ချိတ်ဆက်ခြင်း</h2>
+                <p>Axios သို့မဟုတ် Fetch API ကို အသုံးပြု၍ ချိတ်ဆက်ခိုင်းပါ။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "services/api.js ဖန်တီးပြီး axios instance တစ်ခုလုပ်ပေးပါ။
+                Base URL ကို environment variable ကနေယူပါ။
+                Request တိုင်းရဲ့ header မှာ localStorage ထဲက 
+                JWT token ထည့်ပို့ပေးမယ့် Interceptor ရေးပေးပါ။"
+                </code></pre>
+                <div class="fragment fade-up highlight-box">
+                    ဤသို့ခိုင်းခြင်းဖြင့် လုံခြုံရေးနှင့် API ခေါ်ယူမှုများကို တစ်နေရာတည်းမှ ထိန်းချုပ်နိုင်မည်ဖြစ်သည်။
+                </div>
+            </section>
+
+            <!-- Slide 34: State Management -->
+            <section data-transition="convex">
+                <h2 class="text-gradient-blue">State Management ပြုလုပ်ခြင်း</h2>
+                <p>Task များကို UI တွင် ချက်ချင်း Update ဖြစ်စေရန် State ကို သေချာစွာ စီမံရပါမည်။</p>
+                <ul class="fragment fade-up">
+                    <li>သေးငယ်သော App များအတွက် React Context API ကို အသုံးပြုခိုင်းပါ။</li>
+                    <li>ကြီးမားသော App များအတွက် Redux Toolkit သို့မဟုတ် Zustand ကို Install လုပ်ပြီး Setup လုပ်ခိုင်းပါ။</li>
+                </ul>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Zustand သုံးပြီး Task တွေအတွက် Global State Store 
+                တစ်ခု store/useTaskStore.js မှာ ဖန်တီးပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 35: Form Validation -->
+            <section data-background-gradient="linear-gradient(to right, #434343 0%, #000000 100%)">
+                <h2>Form Validation များ ရေးသားခိုင်းခြင်း</h2>
+                <div class="glass-card">
+                    <p style="color: #fff;">User Error များကို ကာကွယ်ရန် Frontend တွင် Validation ထည့်သွင်းရပါမည်။</p>
+                    <ul style="color: #e2e8f0; margin-top: 15px;">
+                        <li class="fragment fade-right">React Hook Form ကို Install လုပ်ခိုင်းပါ။</li>
+                        <li class="fragment fade-right">Zod သို့မဟုတ် Yup ဖြင့် Schema Validation ရေးခိုင်းပါ။</li>
+                        <li class="fragment fade-right">"Title မပါပါက Error Message အနီရောင်ဖြင့် ပြပေးပါ" ဟု တိကျစွာ ညွှန်ကြားပါ။</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 36: Responsive Design -->
+            <section data-transition="slide">
+                <i class="fa-solid fa-mobile-screen-button icon-large" style="color: #e9c46a;"></i>
+                <h2 class="text-gradient">Responsive Design ဖြစ်အောင် ပြင်ဆင်ခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Phone, Tablet, Desktop အားလုံးတွင် အဆင်ပြေစေရန် Tailwind ၏ Responsive Utilities များကို သုံးခိုင်းပါ။</p>
+                </div>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "TaskBoard component ကို Mobile မှာဆိုရင် 
+                Column တွေကို တစ်ခုအောက်တစ်ခု (Vertical) စီပေးပါ။ 
+                Desktop (md: နဲ့အထက်) မှာဆိုရင် ဘေးတိုက် (Horizontal) 
+                စီပေးအောင် Tailwind classes တွေ ပြင်ပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 37: Advanced File/Folder Manipulation -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">File/Folder များ စီမံခန့်ခွဲခြင်း (Advanced)</h2>
+                <p>Claude Code သည် Project ကြီးလာသည်နှင့်အမျှ Code များကို Refactor (ပြန်လည်ပြုပြင်ခြင်း) လုပ်ရာတွင် အလွန်အသုံးဝင်ပါသည်။</p>
+                <ul>
+                    <li class="fragment fade-in">File များကို တစ်နေရာမှ တစ်နေရာသို့ ရွှေ့ပြောင်းပေးရန် ခိုင်းနိုင်သည်။</li>
+                    <li class="fragment fade-in">Component ကြီးတစ်ခုကို Component အသေးများအဖြစ် ခွဲထုတ်ခိုင်းနိုင်သည်။</li>
+                    <li class="fragment fade-in">Folder အမည်များကို ပြောင်းလဲပြီး Import Path များကို အလိုအလျောက် လိုက်ပြင်ပေးရန် ခိုင်းနိုင်သည်။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 38: Generating Boilerplate -->
+            <section data-transition="fade">
+                <h2>File အသစ်များ တည်ဆောက်ခိုင်းခြင်း</h2>
+                <p>Feature အသစ်တစ်ခု ထပ်ထည့်လိုပါက အစမှရေးစရာမလိုပါ။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "User Profile Feature ထပ်ထည့်ချင်ပါတယ်။ 
+                လိုအပ်တဲ့ Backend Route, Controller, Model အပြင် 
+                Frontend က ProfilePage.jsx နဲ့ ProfileForm component 
+                အားလုံးကို သက်ဆိုင်ရာ Folder တွေအောက်မှာ ဖန်တီးပေးပါ။"
+                </code></pre>
+                <div class="fragment fade-up glass-card" style="margin-top: 15px; padding: 15px; font-size: 0.9em;">
+                    Claude သည် File ၆ ခု၊ ၇ ခုခန့်ကို တစ်ပြိုင်နက်တည်း အလိုအလျောက် ဖန်တီးပေးသွားပါမည်။
+                </div>
+            </section>
+
+            <!-- Slide 39: Refactoring Existing Code -->
+            <section data-transition="convex">
+                <i class="fa-solid fa-code-pull-request icon-large text-gradient"></i>
+                <h2 class="text-gradient">ရှိပြီးသား Code များကို Refactor လုပ်ခိုင်းခြင်း</h2>
+                <p>Code များ ရှုပ်ထွေးလာပါက ပိုမိုသပ်ရပ်အောင် ပြုပြင်ခိုင်းပါ။</p>
+                <div class="two-col">
+                    <div class="highlight-box fragment fade-right">
+                        <p>Code အဟောင်း:</p>
+                        <p style="font-size: 0.8em; opacity: 0.8;">ရှည်လျားသော if/else များ၊ ထပ်ခါထပ်ခါ ရေးထားသော Code များ။</p>
+                    </div>
+                    <div class="highlight-box fragment fade-left" style="border-left-color: #98c379; background: rgba(152, 195, 121, 0.1);">
+                        <p>ခိုင်းစေပုံ:</p>
+                        <p style="font-size: 0.8em;">"index.js ဖိုင်က code တွေ ရှုပ်နေလို့ Clean Code standard အတိုင်း Refactor လုပ်ပေးပါ။ Helper function တွေ ခွဲထုတ်ပေးပါ။"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 40: Debugging and Troubleshooting -->
+            <section data-background-gradient="linear-gradient(135deg, #4b134f 0%, #c94b4b 100%)">
+                <i class="fa-solid fa-bug icon-large" style="color: #fff;"></i>
+                <h2 style="color: #fff;">Bug များကို ရှာဖွေ ဖြေရှင်းခိုင်းခြင်း (Debugging)</h2>
+                <div class="glass-card fragment zoom-in">
+                    <p style="color: #fff;">Error တက်ပါက Google တွင် ရှာဖွေနေစရာ မလိုတော့ပါ။</p>
+                    <p style="color: #e2e8f0; font-size: 0.9em; margin-top: 15px;">Claude သည် သင့်စက်ထဲရှိ Terminal Output နှင့် Log များကို ကိုယ်တိုင်ဖတ်ပြီး Error အရင်းအမြစ်ကို ရှာဖွေပေးနိုင်ပါသည်။</p>
+                </div>
+            </section>
+
+            <!-- Slide 41: Reading Error Logs -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">Error Log များကို ဖတ်ပြပြီး ပြင်ခိုင်းခြင်း</h2>
+                <p>App Run နေစဉ် Error ကျသွားပါက အောက်ပါအတိုင်း ခိုင်းပါ။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Backend ကို npm run dev နဲ့ run လိုက်တဲ့အခါ 
+                'MongooseError: Operation `tasks.insertOne()` buffering timed out' 
+                ဆိုပြီး error တက်နေတယ်။ 
+                db.js နဲ့ .env ဖိုင်တွေကို စစ်ဆေးပြီး ဘာမှားနေလဲ ရှာပေးပါ။ ပြင်ပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 42: Iterative Bug Fixing Workflow -->
+            <section data-transition="slide">
+                <h2>အဆင့်ဆင့် Bug ဖြေရှင်းနည်း (Workflow)</h2>
+                <ol>
+                    <li class="fragment fade-up">Error ပေါ်လာပါက Message ကို Claude အား ပေးပါ။</li>
+                    <li class="fragment fade-up">Claude မှ သက်ဆိုင်ရာ File များကို ဖတ်ရှုခွင့်တောင်းပါက Y (Yes) ပေးပါ။</li>
+                    <li class="fragment fade-up">Claude မှ Code များကို ပြင်ဆင်ရေးသားပေးပါမည်။</li>
+                    <li class="fragment fade-up">Claude အား <code>npm test</code> သို့မဟုတ် ဆက်စပ်သော Command ကို Run ပြီး ထပ်မံစစ်ဆေးခိုင်းပါ။</li>
+                </ol>
+            </section>
+
+            <!-- Slide 43: Writing Unit Tests -->
+            <section data-transition="zoom">
+                <i class="fa-solid fa-vial icon-large text-gradient"></i>
+                <h2 class="text-gradient">Unit Test များ ရေးသားခိုင်းခြင်း</h2>
+                <p>Reliable ဖြစ်သော App တစ်ခုဖြစ်ရန် Testing လိုအပ်ပါသည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "Backend API တွေအတွက် Jest နဲ့ Supertest ကို install လုပ်ပေးပါ။ 
+                ပြီးရင် taskController.js အတွက် Unit test တွေ 
+                tests/task.test.js မှာ ရေးပေးပါ။ 
+                ပြီးရင် အဲ့ဒီ Test ကို run ကြည့်ပြီး အောင်/မအောင် စစ်ပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 44: Git Integration -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">Git နှင့် တွဲဖက် အသုံးပြုခြင်း</h2>
+                <div class="highlight-box">
+                    <p>Claude Code ဖြင့် Code ပြင်ဆင်မှုများ များပြားလာပါက Version Control သည် မရှိမဖြစ် လိုအပ်လာပါသည်။</p>
+                </div>
+                <ul class="fragment fade-up" style="margin-top: 20px;">
+                    <li>"Git init လုပ်ပြီး .gitignore ဖိုင် ဖန်တီးပေးပါ။"</li>
+                    <li>"အခုထိ ပြင်ထားသမျှ အရာအားလုံးကို 'Add initial project structure' ဆိုတဲ့ Message နဲ့ Git commit လုပ်ပေးပါ။"</li>
+                </ul>
+            </section>
+
+            <!-- Slide 45: Preparing for Deployment -->
+            <section data-background-gradient="linear-gradient(to right, #0f2027, #203a43, #2c5364)">
+                <i class="fa-solid fa-cloud-arrow-up icon-large" style="color: #4facfe;"></i>
+                <h2>Deployment အတွက် ပြင်ဆင်ခြင်း</h2>
+                <p>Project ပြီးစီးပါက Production (Internet ပေါ်တင်ရန်) ပြင်ဆင်ရပါမည်။</p>
+                <ul class="fragment fade-in">
+                    <li>Frontend အတွက် <code>npm run build</code> အလုပ်လုပ်၊ မလုပ် Claude အား စစ်ဆေးခိုင်းပါ။</li>
+                    <li>Environment Variables (.env) များကို Production အတွက် သီးသန့် ပြင်ဆင်ခိုင်းပါ။</li>
+                    <li>CORS URLs များကို Production Domain များအဖြစ် ပြောင်းလဲခိုင်းပါ။</li>
+                </ul>
+            </section>
+
+            <!-- Slide 46: Dockerfile Generation -->
+            <section data-transition="slide">
+                <h2 class="text-gradient">Dockerfile ဖန်တီးခိုင်းခြင်း</h2>
+                <p>Modern App များကို Docker ဖြင့် Deploy ပြုလုပ်လေ့ရှိပါသည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "ဒီ Project အတွက် Docker သုံးပြီး Deploy လုပ်ချင်ပါတယ်။
+                Frontend အတွက်ကော Backend အတွက်ပါ Dockerfile တွေ ဖန်တီးပေးပါ။
+                ပြီးရင် နှစ်ခုလုံးကို တစ်ပြိုင်နက်တည်း Run ဖို့ 
+                docker-compose.yml ဖိုင်ကို Root folder မှာ ရေးပေးပါ။"
+                </code></pre>
+            </section>
+
+            <!-- Slide 47: CI/CD Pipelines -->
+            <section data-transition="slide">
+                <h2 class="text-gradient-blue">CI/CD Pipeline များ ရေးသားခိုင်းခြင်း</h2>
+                <p>GitHub သို့ Code တင်လိုက်သည်နှင့် အလိုအလျောက် Test လုပ်၊ Deploy လုပ်ရန် GitHub Actions ကို အသုံးပြုနိုင်ပါသည်။</p>
+                <div class="highlight-box fragment fade-up">
+                    <p>"GitHub Actions အတွက် .github/workflows/deploy.yml ဖိုင် ဖန်တီးပေးပါ။ Main branch ကို push လုပ်တိုင်း Node modules တွေ install လုပ်မယ်၊ Test တွေ run မယ် ဆိုတဲ့ workflow ရေးပေးပါ။"</p>
+                </div>
+            </section>
+
+            <!-- Slide 48: Documentation (README) -->
+            <section data-transition="zoom">
+                <i class="fa-solid fa-book-open icon-large text-gradient"></i>
+                <h2 class="text-gradient">README.md Documentation ရေးခိုင်းခြင်း</h2>
+                <p>Project တစ်ခုလုံး ပြီးသွားပါက အခြား Developer များ နားလည်စေရန် Documentation ရေးရပါမည်။</p>
+                <pre class="fragment fade-up"><code class="language-markdown" data-trim data-noescape>
+                "ဒီ Project တစ်ခုလုံးရဲ့ ဖွဲ့စည်းပုံ၊ သုံးထားတဲ့ Tech Stack တွေ၊ 
+                Local မှာ ဘယ်လို Run ရမလဲ ဆိုတဲ့ Installation steps တွေ၊ 
+                API Endpoints စာရင်းတွေကို ပြည့်ပြည့်စုံစုံနဲ့ 
+                README.md ဖိုင်ထဲမှာ Markdown format နဲ့ ရေးပေးပါ။"
+                </code></pre>
+                <p class="fragment fade-up" style="font-size: 0.8em; margin-top: 10px;">Claude သည် Project တစ်ခုလုံးကို ဖတ်ပြီး တိကျသော Manual ကို ရေးပေးပါလိမ့်မည်။</p>
+            </section>
+
+            <!-- Slide 49: Pro Tips & Best Practices -->
+            <section data-background-gradient="linear-gradient(135deg, #11998e 0%, #38ef7d 100%)">
+                <h2>Claude Code အတွက် Pro Tips များ</h2>
+                <div class="glass-card">
+                    <ul style="color: #1a202c;">
+                        <li class="fragment fade-up"><b>Be Specific:</b> ယေဘုယျ မခိုင်းပါနှင့်။ Framework, Library, Folder အမည် များကို တိကျစွာပြောပါ။</li>
+                        <li class="fragment fade-up"><b>Step-by-Step:</b> အရာအားလုံးကို Prompt တစ်ကြောင်းတည်းဖြင့် မခိုင်းပါနှင့်။ Backend အရင်လုပ်၊ ပြီးမှ Frontend လုပ်ပါ။</li>
+                        <li class="fragment fade-up"><b>Manage Context:</b> History များလာလျှင် Token ကုန်ကျစရိတ်များပြီး နှေးသွားတတ်သဖြင့် <code>/compact</code> သို့မဟုတ် <code>/clear</code> ကို မကြာခဏ သုံးပါ။</li>
+                        <li class="fragment fade-up"><b>Review Code:</b> Claude ရေးပေးသော Code သည် ၁၀၀% မမှန်ကန်နိုင်ပါ။ ကိုယ်တိုင် ပြန်လည်ဖတ်ရှု နားလည်အောင် ကြိုးစားပါ။</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 50: Conclusion & Q&A -->
+            <section data-transition="zoom" data-background-gradient="linear-gradient(to top, #09203f 0%, #537895 100%)">
+                <i class="fa-solid fa-hands-clapping icon-large text-gradient" style="font-size: 5rem;"></i>
+                <h1 class="text-gradient" style="margin-bottom: 30px;">ကျေးဇူးတင်ပါသည်</h1>
+                <h3>မေးခွန်းများ မေးမြန်းနိုင်ပါပြီ (Q & A)</h3>
+                <div class="highlight-box" style="text-align: center; border: none; background: rgba(255,255,255,0.1); margin-top: 40px;">
+                    <p style="font-size: 1.2rem;">Claude Code သည် Developer များအတွက် ခြိမ်းခြောက်မှု မဟုတ်ပါ၊<br> <b style="color: #e9c46a;">သင်၏ အစွမ်းထက်ဆုံး လက်ထောက်</b> သာ ဖြစ်ပါသည်။</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Reveal.js Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js"></script>
+    
+    <script>
+        // Initialize Reveal.js with custom configurations for a large, modern presentation
+        Reveal.initialize({
+            width: 1280, // Slightly larger than standard
+            height: 720,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 1.5,
+            
+            // Animation and Control settings
+            controls: true,
+            progress: true,
+            center: true,
+            hash: true,
+            transition: 'slide', // Default transition
+            backgroundTransition: 'fade', // Smooth background changes
+            
+            // Auto-slide functionality (optional, currently disabled)
+            autoSlide: 0,
+            
+            // Plugins
+            plugins: [ RevealHighlight ]
+        });
+    </script>
+</body>
+</html>
